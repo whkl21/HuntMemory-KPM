@@ -563,6 +563,10 @@ static long module_init_handler(const char *args, const char *event, void *__use
 
 	hmkpm_fsnotify_init();
 
+	syscall_dispatch_init();
+
+    hmkpm_info("syscall dispatcher global=%d\n", syscall_hook_global_enabled());
+	
 	err = hook_syscalln_gated(__NR_getresuid, 3, hmkpm_handle, 0, 0);
 	if (err) {
 		hmkpm_error("install hook error: %d\n", err);
@@ -714,8 +718,6 @@ static long module_control_handler(const char *args, char __user *out_msg, int o
 
 	return ret;
 }
-
-extern uintptr_t *sys_call_table;
 
 static void hmkpm_unhook_getresuid(void)
 {
