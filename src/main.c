@@ -10,7 +10,7 @@
 KPM_NAME("HMKPM");
 KPM_VERSION(HMKPM_VERSION_STR);
 KPM_LICENSE("GPL v2");
-KPM_AUTHOR("Yervant7");
+KPM_AUTHOR("Yervant7 & WHKL21");
 KPM_DESCRIPTION("KernelPatch Module (KPM) HMKPM");
 
 /* Shared module runtime state */
