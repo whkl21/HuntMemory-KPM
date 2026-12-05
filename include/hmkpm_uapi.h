@@ -39,7 +39,7 @@ extern "C" {
 #define HMKPM_VERSION_CODE		(((uint32_t)HMKPM_VERSION_MAJOR << 16) | \
 					 ((uint32_t)HMKPM_VERSION_MINOR << 8) | \
 					 ((uint32_t)HMKPM_VERSION_PATCH))
-#define HMKPM_VERSION_STR		"3.0.1"
+#define HMKPM_VERSION_STR		"3.0.0"
 
 /* Protocol Magic Codes */
 #define HMKPM_MAGIC			0x484D4B504DULL /* "HMKPM" */
