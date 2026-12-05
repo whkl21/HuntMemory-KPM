@@ -722,18 +722,7 @@ static void hmkpm_unhook_getresuid(void)
 	if (!syscall_hooked)
 		return;
 
-	unhook_syscalln(__NR_getresuid, (void *)hmkpm_handle, 0);
-	if (syscall_hook_global_enabled()) {
-		/*
-		 * Mirror hook_syscalln_override() fallback selection when the global
-		 * dispatcher is attached at el0_svc_common entry: use fp_unwrap when
-		 * sys_call_table is present, or inline_unwrap only when absent.
-		 */
-		if (sys_call_table)
-			fp_unwrap_syscalln(__NR_getresuid, 0, (void *)hmkpm_handle, 0);
-		else
-			inline_unwrap_syscalln(__NR_getresuid, 0, (void *)hmkpm_handle, 0);
-	}
+	unhook_syscalln_gated(__NR_getresuid, (void *)hmkpm_handle, 0);
 	syscall_hooked = false;
 }
 
