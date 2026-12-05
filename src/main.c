@@ -6,6 +6,7 @@
  */
 
 #include <hmkpm_internal.h>
+#include <syscall.h>
 
 KPM_NAME("HMKPM");
 KPM_VERSION(HMKPM_VERSION_STR);
