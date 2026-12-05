@@ -35,7 +35,7 @@ extern "C" {
 /* Version Information */
 #define HMKPM_VERSION_MAJOR		3
 #define HMKPM_VERSION_MINOR		0
-#define HMKPM_VERSION_PATCH		1
+#define HMKPM_VERSION_PATCH		0
 #define HMKPM_VERSION_CODE		(((uint32_t)HMKPM_VERSION_MAJOR << 16) | \
 					 ((uint32_t)HMKPM_VERSION_MINOR << 8) | \
 					 ((uint32_t)HMKPM_VERSION_PATCH))
