@@ -44,3 +44,12 @@ jobs:
           aarch64-none-elf-gcc -std=c11 -Wall -Wextra -Werror -Iinclude -c /tmp/uapi_check.c -o /tmp/uapi_check_c.o
           aarch64-none-elf-g++ -std=c++17 -Wall -Wextra -Werror -Iinclude -x c++ -c /tmp/uapi_check.c -o /tmp/uapi_check_cpp.o
           rm -f /tmp/uapi_check.c /tmp/uapi_check_c.o /tmp/uapi_check_cpp.o
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hmkpm-${{ github.sha }}
+          path: hmkpm.kpm
+          if-no-files-found: error
+          retention-days: 30
+          
